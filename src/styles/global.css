@@ -9,6 +9,7 @@
 @import "./tokens/primitives.css";
 @import "./tokens/scale.css";
 @import "./tokens/semantics.css";
+@import "./case-study.css";
 
 @custom-variant dark (&:is(.dark *));
 

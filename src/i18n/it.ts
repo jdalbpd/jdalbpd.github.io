@@ -66,14 +66,6 @@ export const it: Dictionary = {
       viewAll: 'Vedi tutti',
       readAll: 'Leggi tutti',
       read: 'Leggi il caso studio',
-      placeholder: {
-        year: '20XX',
-        badge: 'TODO: copy',
-        title: 'Nome del caso studio',
-        subtitle: 'TODO: copy',
-        description: 'TODO: copy — un breve riassunto del problema, di cosa ho progettato e del sistema che c’è dietro.',
-        tags: ['TODO: copy', 'TODO: copy'],
-      },
     },
     process: {
       eyebrow: 'Processo',
@@ -98,6 +90,17 @@ export const it: Dictionary = {
       panel: 'Pannello token',
       panelNote: '— token del sito',
     },
+  },
+  caseStudies: {
+    badge: { client: 'Lavoro per cliente', concept: 'Progetto concept' },
+    status: { mvp: 'MVP', concept: 'Concept', prototype: 'Prototipo' },
+    statusLabel: 'Stato',
+    role: 'Ruolo',
+    tools: 'Strumenti',
+    impact: 'Impatto',
+    contents: 'In questa pagina',
+    back: 'Tutti i casi studio',
+    englishOnly: 'Questo contenuto è disponibile solo in inglese.',
   },
   notFound: {
     title: 'Pagina non trovata',

@@ -1,0 +1,11 @@
+---
+import CaseStudyPage from '@/components/views/CaseStudyPage.astro';
+import { caseStudySlug, getCaseStudies } from '@/lib/case-studies';
+
+export async function getStaticPaths() {
+  const studies = await getCaseStudies();
+  return studies.map((study) => ({ params: { slug: caseStudySlug(study.id) }, props: { study } }));
+}
+---
+
+<CaseStudyPage study={Astro.props.study} />

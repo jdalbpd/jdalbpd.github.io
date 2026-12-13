@@ -1,0 +1,83 @@
+/* Text written in the case studies repo. Plain Markdown, so it is styled by element. */
+@layer components {
+  .case-study-body {
+    @apply break-words leading-relaxed text-muted-foreground;
+
+    & > * + *,
+    & .callout > * + * {
+      @apply mt-4;
+    }
+    & h2 {
+      @apply mt-14 scroll-mt-8 font-display text-28 font-semibold text-foreground md:text-32;
+    }
+    & h3 {
+      @apply mt-10 scroll-mt-8 font-display text-xl font-semibold text-foreground;
+    }
+    & h4 {
+      @apply mt-8 font-display text-base font-semibold text-foreground;
+    }
+    & > :first-child,
+    & > :first-child > h2:first-child {
+      @apply mt-0;
+    }
+    & strong {
+      @apply font-semibold text-foreground;
+    }
+    & a {
+      @apply text-primary underline underline-offset-4;
+    }
+    & ul {
+      @apply list-disc pl-6;
+    }
+    & ol {
+      @apply list-decimal pl-6;
+    }
+    & li + li {
+      @apply mt-2;
+    }
+    & li > ul,
+    & li > ol {
+      @apply mt-2;
+    }
+    & blockquote {
+      @apply border-l-2 border-border-strong pl-4 text-soft-foreground;
+    }
+    & code {
+      @apply rounded-2xs bg-surface px-1 font-mono text-sm text-foreground;
+    }
+    & pre {
+      @apply overflow-x-auto rounded-xl border p-4 text-sm;
+    }
+    & pre code {
+      @apply bg-transparent p-0;
+    }
+    & img {
+      @apply h-auto max-w-full rounded-xl;
+    }
+    & .table-scroll {
+      @apply overflow-x-auto rounded-xl border;
+    }
+    & table {
+      @apply w-full min-w-md border-collapse text-left text-sm;
+    }
+    & th {
+      @apply bg-surface font-semibold text-foreground;
+    }
+    & th,
+    & td {
+      @apply border-b px-4 py-3 align-top break-normal;
+    }
+    & tr:last-child td {
+      @apply border-b-0;
+    }
+    & .callout {
+      @apply mt-14 rounded-3xl border border-primary-border bg-primary-tint p-6 md:p-8;
+    }
+    & .callout h2 {
+      @apply mt-0 text-primary;
+    }
+    & .callout :is(p, li) {
+      @apply text-soft-foreground;
+    }
+  }
+}

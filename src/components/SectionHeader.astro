@@ -4,13 +4,14 @@ interface Props {
   title: string;
   text: string;
   id?: string;
+  level?: 'h1' | 'h2';
 }
 
-const { eyebrow, title, text, id } = Astro.props;
+const { eyebrow, title, text, id, level: Heading = 'h2' } = Astro.props;
 ---
 
 <div class="flex flex-col gap-2 text-center md:gap-4 md:text-left">
   <p class="text-base font-semibold uppercase tracking-spaced text-muted-foreground">{eyebrow}</p>
-  <h2 id={id} class="text-gradient pb-1 font-display text-40 font-semibold md:text-56">{title}</h2>
+  <Heading id={id} class="text-gradient pb-1 font-display text-40 font-semibold md:text-56">{title}</Heading>
   <p class="text-lg tracking-label text-faint-foreground">{text}</p>
 </div>

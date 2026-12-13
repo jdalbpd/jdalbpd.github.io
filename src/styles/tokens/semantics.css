@@ -23,7 +23,7 @@
   --accent-foreground: var(--onyx-100);
 
   /* The green used for "Systems" in the tagline */
-  --highlight: var(--core-400);
+  --highlight: var(--core-500);
 
   --destructive: var(--critical-500);
 

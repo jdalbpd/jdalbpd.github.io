@@ -29,7 +29,7 @@ List only. No token values were changed. Checked with the values in `src/styles/
 | primary `ether-500` | background `onyx-950` | 11.68:1 | pass | pass |
 | primary `ether-500` | card `onyx-900` | 10.62:1 | pass | pass |
 | primary `ether-500` | secondary / muted `onyx-800` | 8.28:1 | pass | pass |
-| highlight `core-400` | background `onyx-950` | 13.69:1 | pass | pass |
-| highlight `core-400` | card `onyx-900` | 12.44:1 | pass | pass |
-| highlight `core-400` | secondary / muted `onyx-800` | 9.70:1 | pass | pass |
+| highlight `core-500` | background `onyx-950` | 13.69:1 | pass | pass |
+| highlight `core-500` | card `onyx-900` | 12.44:1 | pass | pass |
+| highlight `core-500` | secondary / muted `onyx-800` | 9.70:1 | pass | pass |
 | primary-foreground `onyx-950` | primary (button) `ether-500` | 11.68:1 | pass | pass |

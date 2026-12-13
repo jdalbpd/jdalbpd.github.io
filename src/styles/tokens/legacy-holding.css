@@ -1,0 +1,22 @@
+/*
+ * Utility names used only by the holding page (HoldingHero.astro).
+ * Delete this file together with the holding page in Phase 2.
+ */
+@theme {
+  --color-surface-base: var(--onyx-950);
+  --color-surface-elevated: var(--onyx-800);
+  --color-text-default: var(--onyx-100);
+  --color-text-muted: var(--onyx-400);
+  --color-text-secondary: var(--ether-500);
+
+  --font-body: "DM Sans Variable", sans-serif;
+
+  --text-l-xs: 12px;
+  --text-l-sm: 8px;
+  --text-t-xl: 28px;
+
+  --tracking-wide: 0.8px;
+  --tracking-wider: 1px;
+  --tracking-widest: 2px;
+  --tracking-loose: 4px;
+}

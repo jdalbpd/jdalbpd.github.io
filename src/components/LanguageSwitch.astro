@@ -1,0 +1,28 @@
+---
+import { getLanguageLinks, useTranslations, type Locale } from '@/i18n/utils';
+
+interface Props {
+  locale: Locale;
+  route: string;
+}
+
+const { locale, route } = Astro.props;
+const { nav } = useTranslations(locale);
+---
+
+<ul class="flex items-center" aria-label={nav.language}>
+  {getLanguageLinks(locale, route).map((link) => (
+    <li>
+      <a
+        href={link.href}
+        hreflang={link.locale}
+        lang={link.locale}
+        aria-label={link.name}
+        aria-current={link.current ? 'true' : undefined}
+        class="flex size-11 items-center justify-center rounded-xs text-sm text-subtle-foreground transition-colors hover:text-foreground aria-[current=true]:text-foreground"
+      >
+        {link.label}
+      </a>
+    </li>
+  ))}
+</ul>

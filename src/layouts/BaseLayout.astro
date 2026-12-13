@@ -1,23 +1,33 @@
 ---
 import '../styles/global.css';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import { getLocale, getRoute, useTranslations } from '@/i18n/utils';
 
 interface Props {
   title: string;
   description?: string;
   noindex?: boolean;
+  /** Set when the current page has no twin in the other language */
+  switchRoute?: string;
 }
+
+const locale = getLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+const route = getRoute(Astro.url.pathname);
 
 const {
   title,
-  description = 'Senior Product Designer working at the intersection of design systems, design engineering, and fintech.',
+  description = t.meta.description,
   noindex = false,
+  switchRoute = route,
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
-<html lang="en" class="dark">
+<html lang={locale} class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -37,7 +47,17 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
   </head>
-  <body>
-    <slot />
+  <body class="flex min-h-svh flex-col">
+    <a
+      href="#content"
+      class="sr-only rounded-lg bg-primary px-4 py-3 text-primary-foreground focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50"
+    >
+      {t.nav.skip}
+    </a>
+    <Header locale={locale} route={route} switchRoute={switchRoute} />
+    <main id="content" class="flex flex-1 flex-col bg-page">
+      <slot />
+    </main>
+    <Footer locale={locale} route={route} />
   </body>
 </html>

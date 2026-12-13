@@ -1,0 +1,77 @@
+---
+import mark from '@/assets/figma/footer-mark.svg';
+import astroLogo from '@/assets/figma/astro.svg';
+import tailwindLogo from '@/assets/figma/tailwind.svg';
+import { getNavLinks, localizedUrl, useTranslations, type Locale } from '@/i18n/utils';
+import { site } from '@/lib/site';
+
+interface Props {
+  locale: Locale;
+  route: string;
+}
+
+const { locale, route } = Astro.props;
+const { nav, footer } = useTranslations(locale);
+
+const navigation = [
+  { label: nav.home, href: localizedUrl(locale), current: route === '' },
+  ...getNavLinks(locale, route).map((link) =>
+    link.key === 'work' ? { ...link, label: footer.work } : link,
+  ),
+];
+const contact = [{ label: site.email, href: `mailto:${site.email}` }, ...site.social];
+
+const heading = 'py-2 font-display text-xs font-semibold uppercase tracking-label text-faint-foreground';
+const link =
+  'inline-flex min-h-11 min-w-11 items-center rounded-xs text-muted-foreground transition-colors hover:text-foreground md:min-h-6';
+---
+
+<footer class="bg-footer px-6 py-14 md:px-12">
+  <div class="mx-auto flex max-w-339 flex-col gap-6">
+    <div class="flex flex-col gap-8 md:flex-row md:justify-between xl:justify-start xl:gap-75">
+      <div class="flex max-w-63 flex-col gap-2">
+        <p class="flex items-center gap-0.5 font-display text-2xl font-bold text-highlight">
+          <img src={mark.src} alt="" width="32" height="32" />
+          {site.name}
+        </p>
+        <p class="text-xs leading-relaxed tracking-label text-faint-foreground">{footer.tagline}</p>
+      </div>
+
+      <div class="flex flex-1 flex-col gap-6 sm:flex-row">
+        <nav class="flex flex-1 flex-col gap-2" aria-label={footer.navigate}>
+          <h2 class={heading}>{footer.navigate}</h2>
+          <ul class="flex flex-col items-start md:gap-2">
+            {navigation.map((item) => (
+              <li>
+                <a href={item.href} aria-current={item.current ? 'page' : undefined} class:list={[link, 'text-sm']}>
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div class="flex flex-1 flex-col gap-2">
+          <h2 class={heading}>{footer.contact}</h2>
+          <ul class="flex flex-col items-start md:gap-2">
+            {contact.map((item) => (
+              <li>
+                <a href={item.href} class:list={[link, 'text-13']}>{item.label}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-3 border-t pt-5 text-2xs tracking-label text-faint-foreground sm:flex-row sm:items-center sm:justify-between">
+      <p class="uppercase">© {new Date().getFullYear()} {site.legalName}</p>
+      <p class="flex items-center gap-1">
+        {footer.builtWith}
+        <img src={astroLogo.src} alt="Astro" width="40" height="15" />
+        &amp;
+        <img src={tailwindLogo.src} alt="Tailwind CSS" width="64" height="8" />
+      </p>
+    </div>
+  </div>
+</footer>

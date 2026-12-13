@@ -10,12 +10,12 @@ List only. No token values were changed. Checked with the values in `src/styles/
 | destructive `critical-500` | background `onyx-950` | 4.40:1 | **fail** | pass |
 | destructive `critical-500` | card `onyx-900` | 4.00:1 | **fail** | pass |
 | destructive `critical-500` | secondary / muted `onyx-800` | 3.12:1 | **fail** | pass |
-| onyx-500 (old "muted 2") `onyx-500` | background `onyx-950` | 4.25:1 | **fail** | pass |
-| onyx-500 (old "muted 2") `onyx-500` | card `onyx-900` | 3.86:1 | **fail** | pass |
-| onyx-500 (old "muted 2") `onyx-500` | secondary / muted `onyx-800` | 3.01:1 | **fail** | pass |
-| onyx-600 (holding page eyebrow) `onyx-600` | background `onyx-950` | 2.92:1 | **fail** | **fail** |
-| onyx-600 (holding page eyebrow) `onyx-600` | card `onyx-900` | 2.66:1 | **fail** | **fail** |
-| onyx-600 (holding page eyebrow) `onyx-600` | secondary / muted `onyx-800` | 2.07:1 | **fail** | **fail** |
+| subtle-foreground (header links) `onyx-500` | background `onyx-950` | 4.25:1 | **fail** | pass |
+| subtle-foreground (header links) `onyx-500` | card `onyx-900` | 3.86:1 | **fail** | pass |
+| subtle-foreground (header links) `onyx-500` | secondary / muted `onyx-800` | 3.01:1 | **fail** | pass |
+| faint-foreground (footer small print) `onyx-600` | background `onyx-950` | 2.92:1 | **fail** | **fail** |
+| faint-foreground (footer small print) `onyx-600` | card `onyx-900` | 2.66:1 | **fail** | **fail** |
+| faint-foreground (footer small print) `onyx-600` | secondary / muted `onyx-800` | 2.07:1 | **fail** | **fail** |
 
 ## Passes
 

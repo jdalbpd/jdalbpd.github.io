@@ -81,16 +81,16 @@ Propose how you'll split the page into components, wait for my approval, then bu
 
 Goal: all real case studies from the submodule on the site.
 
-- [ ] Check 2–3 case-study files for frontmatter or image-path issues before building
-- [ ] Content collection reading `content/case-studies/*/*.md` (root README excluded)
-- [ ] Frontmatter schema (title, subtitle, role, tools, tags, status, date, summary)
-- [ ] Case-study card component (same as the Home cards) — Home now shows real featured case studies
-- [ ] Index page: grid of cards (structure from the Make prototype, look from JD's design)
-- [ ] Detail page: header (title, subtitle, role, tools, tags, status badge) + in-page nav + body
-- [ ] "Product Reality" section styled as a distinct callout
-- [ ] Images inside case-study folders render correctly
-- [ ] IT routes show EN content with the "available in English only" note
-- [ ] **(JD)** Choose the featured case studies for Home
+- [x] Check 2–3 case-study files for frontmatter or image-path issues before building
+- [x] Content collection reading `content/case-studies/*/*.md` (root README excluded)
+- [x] Frontmatter schema (title, subtitle, role, tools, tags, status, date, summary)
+- [x] Case-study card component (same as the Home cards) — Home now shows real featured case studies
+- [x] Index page: grid of cards (structure from the Make prototype, look from JD's design)
+- [x] Detail page: header (title, subtitle, role, tools, tags, status badge) + in-page nav + body
+- [x] "Product Reality" section styled as a distinct callout
+- [x] Images inside case-study folders render correctly
+- [x] IT routes show EN content with the "available in English only" note
+- [x] **(JD)** Choose the featured case studies for Home
 
 **Prompt:**
 ```

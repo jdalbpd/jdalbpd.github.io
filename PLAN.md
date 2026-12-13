@@ -15,21 +15,21 @@ Tick a box only after JD confirms it works.
 
 Goal: a "hello world" live at jdalbpd.me, already using the real tokens and fonts.
 
-- [ ] Audit the existing repo (what's there, versions, anything to clean up)
-- [ ] Astro + Tailwind installed and building
-- [ ] Astro React integration + shadcn/ui initialized (following shadcn's Astro guide)
-- [ ] Figma MCP connected and tested (agent reads the color primitives frame `2125-1815`)
-- [ ] **Primitive color tokens** extracted from Figma into one CSS file (`--onyx-*`, `--ether-*`, `--core-*`, etc.)
-- [ ] **Semantic tokens**: shadcn theme variables mapped to primitives (dark only)
-- [ ] Contrast report of text tokens (list only — no value changes)
-- [ ] Agent proposes a free-for-web replacement for Roobert TRIAL
-- [ ] Fonts loaded: Bricolage Grotesque, the Roobert replacement, JetBrains Mono
-- [ ] `case-studies` repo added as a git submodule at `content/case-studies/`
-- [ ] GitHub Actions workflow deploys to GitHub Pages (with submodules checked out)
-- [ ] `CNAME` file in `public/` with `jdalbpd.me`
-- [ ] **(JD)** DNS records at the registrar (the agent tells JD which ones)
-- [ ] **(JD)** Enable GitHub Pages + custom domain + HTTPS in the repo settings
-- [ ] Live page at https://jdalbpd.me
+- [x] Audit the existing repo (what's there, versions, anything to clean up)
+- [x] Astro + Tailwind installed and building
+- [x] Astro React integration + shadcn/ui initialized (following shadcn's Astro guide)
+- [x] Figma MCP connected and tested (agent reads the color primitives frame `2125-1815`)
+- [x] **Primitive color tokens** extracted from Figma into one CSS file (`--onyx-*`, `--ether-*`, `--core-*`, etc.)
+- [x] **Semantic tokens**: shadcn theme variables mapped to primitives (dark only)
+- [x] Contrast report of text tokens (list only — no value changes)
+- [x] Agent proposes a free-for-web replacement for Roobert TRIAL
+- [x] Fonts loaded: Bricolage Grotesque, the Roobert replacement, JetBrains Mono
+- [x] `case-studies` repo added as a git submodule at `content/case-studies/`
+- [x] GitHub Actions workflow deploys to GitHub Pages (with submodules checked out)
+- [x] `CNAME` file in `public/` with `jdalbpd.me`
+- [x] **(JD)** DNS records at the registrar (the agent tells JD which ones)
+- [x] **(JD)** Enable GitHub Pages + custom domain + HTTPS in the repo settings
+- [x] Live page at https://jdalbpd.me
 
 **Prompt:**
 ```

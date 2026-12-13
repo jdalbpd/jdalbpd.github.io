@@ -5,7 +5,7 @@ import type { Dictionary } from '@/i18n/en';
 import { getLocale, useTranslations } from '@/i18n/utils';
 
 interface Props {
-  page: Exclude<keyof Dictionary['pages'], 'placeholder' | 'home'>;
+  page: Exclude<keyof Dictionary['pages'], 'placeholder' | 'home' | 'work'>;
 }
 
 const { pages } = useTranslations(getLocale(Astro.currentLocale));

@@ -1,0 +1,112 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getLocale, localizedUrl, useTranslations } from '@/i18n/utils';
+import { describeCaseStudy, type CaseStudy } from '@/lib/case-studies';
+
+interface Props {
+  study: CaseStudy;
+}
+
+const { study } = Astro.props;
+const locale = getLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+const labels = t.caseStudies;
+const contentLang = locale === 'en' ? undefined : 'en';
+
+const { title, subtitle, summary, year, badge, tags } = describeCaseStudy(study, locale);
+const { role, tools, status, impact_headline: impact } = study.data;
+const statusName = status && (labels.status[status as keyof typeof labels.status] ?? status);
+
+const { Content, headings } = await render(study);
+const sections = headings.filter(
+  (heading) => heading.depth === 2 && heading.text.trim().toLowerCase() !== 'contents',
+);
+---
+
+{/* noindex until launch (Phase 5) */}
+<BaseLayout title={title} description={summary} noindex={true}>
+  <article class="w-full flex-1 bg-page px-6 py-10 md:px-12 lg:py-16">
+    <div class="mx-auto flex max-w-339 flex-col gap-10 lg:gap-16">
+      <header class="flex flex-col gap-6">
+        <a
+          href={localizedUrl(locale, 'case-studies')}
+          class="flex min-h-11 items-center self-start rounded-xs text-sm font-medium tracking-label text-muted-foreground transition-colors hover:text-foreground"
+        >
+          <span aria-hidden="true">←&nbsp;</span>{labels.back}
+        </a>
+
+        {labels.englishOnly && <p class="text-sm text-muted-foreground">{labels.englishOnly}</p>}
+
+        <div class="flex flex-wrap items-center gap-3">
+          <p class="rounded-full bg-primary-tint px-3 py-1 text-2xs font-bold uppercase tracking-tag text-primary">{badge}</p>
+          {statusName && (
+            <p class="rounded-full border px-3 py-1 text-2xs font-bold uppercase tracking-tag text-muted-foreground">
+              {labels.statusLabel}: {statusName}
+            </p>
+          )}
+          {year && <p class="font-display text-sm font-semibold tracking-spaced text-muted-foreground">{year}</p>}
+        </div>
+
+        <div class="flex max-w-4xl flex-col gap-4" lang={contentLang}>
+          <h1 class="text-gradient pb-1 font-display text-40 font-semibold md:text-56">{title}</h1>
+          <p class="text-lg text-foreground md:text-xl">{subtitle}</p>
+          <p class="leading-relaxed text-muted-foreground">{summary}</p>
+        </div>
+
+        <dl class="grid max-w-4xl gap-6 border-t pt-6 text-sm md:grid-cols-2">
+          {role && (
+            <div class="flex flex-col gap-2">
+              <dt class="font-semibold uppercase tracking-spaced text-muted-foreground">{labels.role}</dt>
+              <dd lang={contentLang}>{role}</dd>
+            </div>
+          )}
+          {tools.length > 0 && (
+            <div class="flex flex-col gap-2">
+              <dt class="font-semibold uppercase tracking-spaced text-muted-foreground">{labels.tools}</dt>
+              <dd lang={contentLang}>{tools.join(', ')}</dd>
+            </div>
+          )}
+          {impact && (
+            <div class="flex flex-col gap-2 md:col-span-2">
+              <dt class="font-semibold uppercase tracking-spaced text-muted-foreground">{labels.impact}</dt>
+              <dd class="text-lg text-primary" lang={contentLang}>{impact}</dd>
+            </div>
+          )}
+        </dl>
+
+        <ul class="flex flex-wrap gap-2" lang={contentLang}>
+          {tags.map((tag) => (
+            <li class="flex h-7 items-center rounded-full border bg-surface px-3 text-2xs font-bold uppercase tracking-tag text-muted-foreground">
+              {tag}
+            </li>
+          ))}
+        </ul>
+      </header>
+
+      <div class="flex flex-col gap-10 lg:flex-row lg:items-start lg:gap-16">
+        <nav aria-labelledby="contents-title" class="lg:sticky lg:top-8 lg:w-64 lg:shrink-0">
+          <p id="contents-title" class="pb-2 text-sm font-semibold uppercase tracking-spaced text-muted-foreground">
+            {labels.contents}
+          </p>
+          <ul class="border-l" lang={contentLang}>
+            {sections.map((section) => (
+              <li>
+                <a
+                  href={`#${section.slug}`}
+                  class="flex min-h-11 items-center px-4 text-sm text-muted-foreground transition-colors hover:text-foreground lg:min-h-9"
+                >
+                  {section.text}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div class="case-study-body w-full min-w-0 max-w-3xl" lang={contentLang}>
+          <Content />
+        </div>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

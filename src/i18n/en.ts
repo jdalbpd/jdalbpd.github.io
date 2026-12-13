@@ -63,14 +63,6 @@ export const en = {
       viewAll: 'View all',
       readAll: 'Read all',
       read: 'Read the case study',
-      placeholder: {
-        year: '20XX',
-        badge: 'TODO: copy',
-        title: 'Case study name',
-        subtitle: 'TODO: copy',
-        description: 'TODO: copy — a short summary of the problem, what I designed and how the system behind it works.',
-        tags: ['TODO: copy', 'TODO: copy'],
-      },
     },
     process: {
       eyebrow: 'Process',
@@ -95,6 +87,17 @@ export const en = {
       panel: 'Token panel',
       panelNote: '— site-level tokens',
     },
+  },
+  caseStudies: {
+    badge: { client: 'Client work', concept: 'Concept project' },
+    status: { mvp: 'MVP', concept: 'Concept', prototype: 'Prototype' },
+    statusLabel: 'Status',
+    role: 'Role',
+    tools: 'Tools',
+    impact: 'Impact',
+    contents: 'On this page',
+    back: 'All case studies',
+    englishOnly: '',
   },
   notFound: {
     title: 'Page not found',

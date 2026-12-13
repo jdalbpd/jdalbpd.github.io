@@ -9,9 +9,13 @@ interface Props {
   href: string;
   linkLabel: string;
   featured?: boolean;
+  /** h2 when the cards sit directly under the page title */
+  headingLevel?: 'h2' | 'h3';
+  /** Language of the card text, when it differs from the page */
+  contentLang?: string;
 }
 
-const { year, badge, title, subtitle, description, tags, href, linkLabel, featured = false } =
+const { year, badge, title, subtitle, description, tags, href, linkLabel, featured = false, headingLevel: Heading = 'h3', contentLang } =
   Astro.props;
 ---
 
@@ -19,19 +23,19 @@ const { year, badge, title, subtitle, description, tags, href, linkLabel, featur
   data-featured={featured ? '' : undefined}
   class="group relative flex h-full flex-col gap-8 rounded-4xl border border-border-strong bg-card p-6 transition-shadow hover:border-primary hover:shadow-glow has-[a:focus-visible]:border-primary data-featured:border-primary data-featured:bg-surface data-featured:shadow-glow md:p-8"
 >
-  <div class="flex flex-col gap-4">
+  <div class="flex flex-col gap-4" lang={contentLang}>
     <div class="flex items-center justify-between gap-4">
       <p class="font-display text-sm font-semibold tracking-spaced text-muted-foreground">{year}</p>
       <p class="rounded-full bg-primary-tint px-2 py-0.5 text-2xs font-bold uppercase tracking-tag text-primary">{badge}</p>
     </div>
     <div class="flex flex-col gap-2">
-      <h3 class="font-display text-26 font-bold text-foreground group-data-featured:text-primary md:text-32">{title}</h3>
+      <Heading class="font-display text-26 font-bold text-foreground group-data-featured:text-primary md:text-32">{title}</Heading>
       <p class="text-base tracking-label text-subtle-foreground group-data-featured:text-foreground md:text-sm">{subtitle}</p>
     </div>
     <p class="text-sm leading-relaxed tracking-label text-muted-foreground group-data-featured:text-soft-foreground">{description}</p>
   </div>
 
-  <ul class="flex flex-wrap gap-2">
+  <ul class="flex flex-wrap gap-2" lang={contentLang}>
     {tags.map((tag) => (
       <li class="flex h-7 items-center rounded-full border bg-surface px-3 text-2xs font-bold uppercase tracking-tag text-faint-foreground group-data-featured:text-subtle-foreground">
         {tag}
@@ -45,7 +49,7 @@ const { year, badge, title, subtitle, description, tags, href, linkLabel, featur
       href={href}
       class="flex min-h-11 items-center rounded-xs px-2 text-sm font-medium tracking-label text-subtle-foreground transition-colors after:absolute after:inset-0 after:rounded-4xl group-hover:text-foreground md:min-h-6"
     >
-      {linkLabel}<span class="sr-only">: {title}</span>
+      {linkLabel}<span class="sr-only" lang={contentLang}>: {title}</span>
     </a>
   </div>
 </article>

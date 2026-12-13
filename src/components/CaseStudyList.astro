@@ -1,0 +1,40 @@
+---
+import CaseStudyCard from '@/components/CaseStudyCard.astro';
+import { useTranslations, type Locale } from '@/i18n/utils';
+import { describeCaseStudy, type CaseStudy } from '@/lib/case-studies';
+
+interface Props {
+  locale: Locale;
+  studies: CaseStudy[];
+  headingLevel?: 'h2' | 'h3';
+  /** Highlight the first card */
+  highlightFirst?: boolean;
+}
+
+const { locale, studies, headingLevel, highlightFirst = false } = Astro.props;
+const { read } = useTranslations(locale).home.work;
+const contentLang = locale === 'en' ? undefined : 'en';
+---
+
+<ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+  {studies.map((study, index) => {
+    const { title, subtitle, summary, year, badge, tags, href } = describeCaseStudy(study, locale);
+    return (
+      <li>
+        <CaseStudyCard
+          {year}
+          {badge}
+          {title}
+          {subtitle}
+          {href}
+          {headingLevel}
+          {contentLang}
+          description={summary}
+          tags={tags.slice(0, 3)}
+          linkLabel={read}
+          featured={highlightFirst && index === 0}
+        />
+      </li>
+    );
+  })}
+</ul>

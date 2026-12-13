@@ -1,61 +1,35 @@
-@import './primitives.css';
-
+/*
+ * Semantic tokens: shadcn/ui theme variables pointing to primitives.
+ * The site is dark only, so there is a single :root block.
+ */
 :root {
+  --background: var(--onyx-950);
+  --foreground: var(--onyx-100);
 
-  /*-------------DESIGN SYSTEM TOKENS-------------*/
-  /*-------------BRAND COLORS / ACTION COLORS-------------*/
+  --card: var(--onyx-900);
+  --card-foreground: var(--onyx-100);
+  --popover: var(--onyx-900);
+  --popover-foreground: var(--onyx-100);
 
-  /*PRIMARY COLOR*/
-  --color-brand-primary: var(--core-500);
-  --color-brand-primary-hover: var(--core-400);
-  --color-brand-primary-active: var(--core-600);
+  --primary: var(--ether-500);
+  --primary-foreground: var(--onyx-950);
 
-  /*SECONDARY COLOR*/
-  --color-brand-secondary: var(--ether-500);
-  --color-brand-secondary-hover: var(--ether-400);
-  --color-brand-secondary-active: var(--ether-600);
+  --secondary: var(--onyx-800);
+  --secondary-foreground: var(--onyx-100);
+  --muted: var(--onyx-800);
+  --muted-foreground: var(--onyx-400);
+  /* shadcn's "accent" is the hover surface, not the brand accent (that is --primary) */
+  --accent: var(--onyx-800);
+  --accent-foreground: var(--onyx-100);
 
-  /*-------------STATUS COLORS-------------*/
-  /*SUCCESS*/
-  --color-status-success: var(--core-300);
-  --color-status-success-hover: var(--core-400);
-  --color-status-success-pressed: var(--core-500);
+  /* The green used for "Systems" in the tagline */
+  --highlight: var(--core-500);
 
-  /*WARNING*/
-  --color-status-warning: var(--flame-400);
-  --color-status-warning-hover: var(--flame-500);
-  --color-status-warning-pressed: var(--flame-600);
+  --destructive: var(--critical-500);
 
-  /*DESTRUCTIVE*/
-  --color-status-danger: var(--critical-500);
-  --color-status-danger-hover: var(--critical-600);
-  --color-status-danger-pressed: var(--critical-700);
+  --border: var(--onyx-800);
+  --input: var(--onyx-800);
+  --ring: var(--ether-500);
 
-  /*-------------SURFACE COLORS-------------*/
-  --color-surface-base: var(--onyx-950);
-  --color-surface-elevated: var(--onyx-800);
-
-  /*-------------TEXT COLORS-------------*/
-  --color-text-default: var(--onyx-100);
-  --color-text-muted: var(--onyx-400);
-  --color-text-muted-2: var(--onyx-500);
-  --color-text-secondary: var(--ether-500);
-
-  /*-------------BUTTON COLORS-------------*/
-  --color-button-primary: var(--ether-500);
-  --color-button-primary-hover: var(--ether-400);
-  --color-button-secondary: var(--fusion-500);
-  --color-button-secondary-hover: var(--fusion-400);
-  --color-button-label: var(--onyx-950);
-  --color-button-label-hover: var(--onyx-800);
-
-  /*-------------CASE STUDY CARD COLORS-------------*/
-  --color-card-case-study: var(--onyx-900);
-  --color-card-case-study-hover: var(--onyx-800-a8);
-  --color-card-case-study-border: var(--onyx-800);
-
-  /*-------------CASE STUDY CARD BORDER COLORS-------------*/
-  --case-study-card-border-color: var(--onyx-800);
-
-
+  --radius: 16px;
 }

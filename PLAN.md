@@ -81,8 +81,8 @@ Propose how you'll split the page into components, wait for my approval, then bu
 
 Goal: all real case studies from the submodule on the site.
 
-- [ ] Check 2–3 case-study READMEs for frontmatter or image-path issues before building
-- [ ] Content collection reading `content/case-studies/*/README.md` (root README excluded)
+- [ ] Check 2–3 case-study files for frontmatter or image-path issues before building
+- [ ] Content collection reading `content/case-studies/*/*.md` (root README excluded)
 - [ ] Frontmatter schema (title, subtitle, role, tools, tags, status, date, summary)
 - [ ] Case-study card component (same as the Home cards) — Home now shows real featured case studies
 - [ ] Index page: grid of cards (structure from the Make prototype, look from JD's design)
@@ -95,7 +95,7 @@ Goal: all real case studies from the submodule on the site.
 **Prompt:**
 ```
 Read CLAUDE.md and PLAN.md. We are on Phase 3 — Case studies.
-First check the case-study READMEs and report anything that could break the build.
+First check the case-study Markdown files and report anything that could break the build.
 Featured on Home: [LIST]. Propose the plan, wait for my approval, then build it.
 ```
 
@@ -167,6 +167,6 @@ without changing components. Wait for my approval, then apply it.
 - [x] Accent color: Figma `ether/500` (#00DAFF)
 - [x] Roobert: the agent picks a free-for-web replacement in Phase 0
 - [x] Contrast: keep design values for now; JD iterates later
-- [ ] Is the `case-studies` repo public? (If private, the deploy workflow needs an access token for the submodule.)
+- [x] The case studies repo (`jdalbpd/cases-studies`) is public: no access token needed
 - [ ] Which side projects go in Ideas first?
 - [ ] Which case studies are featured on Home?

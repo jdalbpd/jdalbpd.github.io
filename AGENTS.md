@@ -73,7 +73,7 @@ For pages with no Figma frame (Ideas, About, Case Studies index, Case Study deta
 | Page | Route (EN) | Route (IT) | Source |
 |---|---|---|---|
 | Home | `/` | `/it/` | site repo |
-| Case studies (index + detail) | `/case-studies/` | `/it/case-studies/` | `case-studies` repo (submodule) |
+| Case studies (index + detail) | `/case-studies/` | `/it/case-studies/` | `cases-studies` repo (submodule) |
 | Ideas (side projects) | `/ideas/` | `/it/ideas/` | site repo, `src/content/ideas/` |
 | About | `/about/` | `/it/about/` | site repo |
 
@@ -114,9 +114,9 @@ Rules:
 
 ## Content source
 
-- Case studies live in JD's separate `case-studies` GitHub repo. It is the **single source of truth**. Never edit case-study content inside this site repo.
+- Case studies live in JD's separate `jdalbpd/cases-studies` GitHub repo. It is the **single source of truth**. Never edit case-study content inside this site repo.
 - That repo is mounted here as a **git submodule** at `content/case-studies/`.
-- Each project is a folder with a `README.md` that has YAML frontmatter (`title`, `subtitle`, `role`, `tools`, `tags`, `status`, `date`, `summary`). The root `README.md` of that repo is an index, not a case study, so exclude it from the collection.
+- Each project is a folder `NN-name/` with one Markdown file (e.g. `03-nexia/nexia.md`) that has YAML frontmatter (`title`, `subtitle`, `role`, `tools`, `tags`, `status`, `date`, `summary`). The root `README.md` of that repo is an index, not a case study, so exclude it from the collection.
 - Case-study page sections mirror the repo: Context → What I designed → Tools → Product Reality → What I learned. **Product Reality** gets a distinct callout style.
 - To update content: `git submodule update --remote content/case-studies`, then commit the new pointer.
 

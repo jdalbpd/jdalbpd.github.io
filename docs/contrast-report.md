@@ -48,3 +48,7 @@ Backgrounds are gradients or translucent, so the lightest colour behind the text
 | subtle `onyx-500` | "Read the case study" on `onyx-900` | 3.86:1 | pass |
 | subtle `onyx-500` | Token panel values on `onyx-950` | 4.25:1 | pass |
 | primary-dim `ether-700` | Expertise tags and panel note on `onyx-900` | 3.71:1 | pass |
+
+## Added with the case study pages (Phase 3)
+
+No new failing pairs. The index page and cards reuse the Home pairs listed above (`onyx-600` intro paragraph and card tags, `onyx-500` subtitle and card link). Case study body text, tables and the Product Reality callout pass AA.

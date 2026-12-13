@@ -63,12 +63,12 @@ Propose the plan, wait for my approval, then build it.
 
 Goal: the Home page matching JD's Figma design on desktop and mobile.
 
-- [ ] Hero (`2125-3479` / `2125-3841`): availability line, title, name, "Systems before screens" tagline, skill chips, two CTAs, large outlined logo
-- [ ] Expertise grid — 5 cards (`2125-3804` / `2125-4099`)
-- [ ] Case studies section (`2125-3513` / `2125-3869`) — placeholder cards for now (real data in Phase 3)
-- [ ] How I work — 4 steps (`2125-3663` / `2125-3959`)
-- [ ] Token showcase with ambient glow (`2125-3725` / `2125-4021`) — the panel shows the **real** site tokens
-- [ ] Visual check against the Figma frames (desktop + mobile); list the differences
+- [x] Hero (`2125-3479` / `2125-3841`): availability line, title, name, "Systems before screens" tagline, skill chips, two CTAs, large outlined logo
+- [x] Expertise grid — 5 cards (`2125-3804` / `2125-4099`)
+- [x] Case studies section (`2125-3513` / `2125-3869`) — placeholder cards for now (real data in Phase 3)
+- [x] How I work — 4 steps (`2125-3663` / `2125-3959`)
+- [x] Token showcase with ambient glow (`2125-3725` / `2125-4021`) — the panel shows the **real** site tokens
+- [x] Visual check against the Figma frames (desktop + mobile); list the differences
 
 **Prompt:**
 ```

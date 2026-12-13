@@ -29,7 +29,7 @@
 
   /* Gradients */
   --bg-gradient: radial-gradient(64.64% 100% at 50% 0%, var(--onyx-900) 46.63%, var(--onyx-950) 100%);
-  --bg-gradient-2: radial-gradient(100% 829.44% at 100% 0%, var(--onyx-900) 46.63%, var(--onyx-950) 53.44%);
+  --bg-gradient-2: radial-gradient(120% 180% at 100% 0%, var(--onyx-900) 0%, var(--onyx-950) 60%);
   --card-gradient: radial-gradient(86.51% 139.74% at 0% 0%, var(--onyx-900) 0%, var(--onyx-950) 100%);
   --hero-name-gradient: linear-gradient(89.44deg, var(--ether-600) -65.88%, var(--onyx-200) 75.12%);
 }

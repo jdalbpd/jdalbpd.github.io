@@ -33,6 +33,13 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-subtle-foreground: var(--subtle-foreground);
   --color-faint-foreground: var(--faint-foreground);
+  --color-soft-foreground: var(--soft-foreground);
+  --color-primary-dim: var(--primary-dim);
+  --color-primary-border: var(--primary-border);
+  --color-primary-tint: var(--primary-tint);
+  --color-surface: var(--surface);
+  --color-panel: var(--panel);
+  --color-border-strong: var(--border-strong);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-highlight: var(--highlight);
@@ -47,6 +54,36 @@
   --text-13--line-height: 19.5px;
   --tracking-label: 0.8px;
 
+  /* Type sizes from the Figma Home frames that Tailwind's scale doesn't have */
+  --text-26: 1.625rem;
+  --text-26--line-height: 2rem;
+  --text-28: 1.75rem;
+  --text-28--line-height: 1.75rem;
+  --text-32: 2rem;
+  --text-32--line-height: 2.5rem;
+  --text-40: 2.5rem;
+  --text-40--line-height: 3rem;
+  --text-52: 3.25rem;
+  --text-52--line-height: 3.5rem;
+  --text-56: 3.5rem;
+  --text-56--line-height: 3.5rem;
+  --text-80: 5rem;
+  --text-80--line-height: 3.5rem;
+
+  --tracking-mono: 1px;
+  --tracking-tag: 1.6px;
+  --tracking-spaced: 2px;
+  --tracking-eyebrow: 4px;
+
+  --shadow-glow: 0 0 24px color-mix(in srgb, var(--primary) 24%, transparent);
+  --shadow-dot: 0 0 8px var(--highlight);
+
+  --radius-2xs: calc(var(--radius) * 0.2);
+  --radius-2xl: calc(var(--radius) * 2);
+  --radius-3xl: calc(var(--radius) * 2.5);
+  --radius-4xl: calc(var(--radius) * 3);
+  --radius-5xl: calc(var(--radius) * 3.8);
+
   --radius-xs: calc(var(--radius) * 0.5);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
@@ -57,6 +94,18 @@
 /* Background gradients from the Figma frames */
 @utility bg-page {
   background-image: var(--bg-gradient);
+}
+@utility bg-section-alt {
+  background-image: var(--bg-gradient-2);
+}
+@utility bg-card-glow {
+  background-image: var(--card-gradient);
+}
+/* Display headings filled with the teal-to-grey gradient */
+@utility text-gradient {
+  background-image: var(--hero-name-gradient);
+  background-clip: text;
+  color: transparent;
 }
 @utility bg-footer {
   background-image: var(--footer-gradient);

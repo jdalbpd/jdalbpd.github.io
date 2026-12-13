@@ -1,0 +1,66 @@
+---
+// Hidden test page for tokens and fonts (noindex, not linked from the site).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import primitivesCss from '../styles/tokens/primitives.css?raw';
+
+// Read the names from the primitives file so this page always shows the real tokens.
+const primitives = [...primitivesCss.matchAll(/(--[a-z]+-[\w-]+)\s*:\s*([^;]+);/g)].map(
+  ([, name, value]) => ({ name, value: value.trim() }),
+);
+const groups = Map.groupBy(primitives, ({ name }) => name.split('-')[2]);
+
+const pairs = [
+  { classes: 'bg-background text-foreground', label: 'foreground on background' },
+  { classes: 'bg-background text-muted-foreground', label: 'muted-foreground on background' },
+  { classes: 'bg-background text-primary', label: 'primary on background' },
+  { classes: 'bg-background text-highlight', label: 'highlight on background' },
+  { classes: 'bg-card text-card-foreground', label: 'card-foreground on card' },
+  { classes: 'bg-primary text-primary-foreground', label: 'primary-foreground on primary' },
+  { classes: 'bg-secondary text-secondary-foreground', label: 'secondary-foreground on secondary' },
+  { classes: 'bg-muted text-muted-foreground', label: 'muted-foreground on muted' },
+];
+---
+
+<BaseLayout title="Foundations" description="Design tokens and fonts test page." noindex={true}>
+  <main class="mx-auto flex max-w-4xl flex-col gap-12 px-6 py-12">
+    <header class="flex flex-col gap-2">
+      <h1 class="font-display text-5xl font-semibold">Foundations</h1>
+      <p class="text-muted-foreground">Hello world. Tokens and fonts behind jdalbpd.me.</p>
+    </header>
+
+    <section class="flex flex-col gap-4">
+      <h2 class="font-display text-2xl font-semibold">Fonts</h2>
+      <p class="font-display text-3xl">Bricolage Grotesque: Systems before screens</p>
+      <p class="font-sans text-lg">DM Sans: Design systems, design engineering, fintech.</p>
+      <p class="font-mono text-sm">JetBrains Mono: --primary: var(--ether-500);</p>
+    </section>
+
+    <section class="flex flex-col gap-4">
+      <h2 class="font-display text-2xl font-semibold">Semantic pairs</h2>
+      <ul class="grid gap-3 sm:grid-cols-2">
+        {pairs.map(({ classes, label }) => (
+          <li class={`rounded-lg border p-4 ${classes}`}>{label}</li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="flex flex-col gap-4">
+      <h2 class="font-display text-2xl font-semibold">Primitives</h2>
+      {[...groups].map(([, tokens]) => (
+        <ul class="grid grid-cols-2 gap-3 sm:grid-cols-4 md:grid-cols-6">
+          {tokens.map(({ name, value }) => (
+            <li class="flex flex-col gap-1">
+              <span class="h-12 rounded-sm border" style={`background: var(${name})`}></span>
+              <span class="font-mono text-xs break-all">{name}</span>
+              <span class="font-mono text-xs text-muted-foreground">{value}</span>
+            </li>
+          ))}
+        </ul>
+      ))}
+    </section>
+
+    <a href="/" class="inline-flex min-h-11 items-center self-start rounded-lg text-primary underline underline-offset-4">
+      Back to home
+    </a>
+  </main>
+</BaseLayout>

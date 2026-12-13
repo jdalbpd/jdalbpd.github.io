@@ -42,15 +42,15 @@ Wait for my approval, then build it.
 
 Goal: the skeleton of the whole site, navigable in EN and IT, with the real header and footer.
 
-- [ ] Base layout (head, header, main, footer) with the hero background gradient from the design
-- [ ] Header from Figma (`2125-3479`, top bar): logo, My work, Ideas, About, EN/IT switch, "Get in touch" button
-- [ ] Button component (shadcn Button restyled: primary filled, secondary outlined — as in the design)
-- [ ] Mobile header + nav with shadcn `Sheet` (`2125-3841`)
-- [ ] Footer from Figma (`2125-3604`)
-- [ ] Astro i18n routing: EN default at `/`, IT at `/it/`
-- [ ] UI string dictionaries (`en`, `it`) + helper
-- [ ] Placeholder pages for all four sections in both languages
-- [ ] 404 page
+- [x] Base layout (head, header, main, footer) with the hero background gradient from the design
+- [x] Header from Figma (`2125-3479`, top bar): logo, My work, Ideas, About, EN/IT switch, "Get in touch" button
+- [x] Button component (shadcn Button restyled: primary filled, secondary outlined — as in the design)
+- [x] Mobile header + nav with shadcn `Sheet` (`2125-3841`)
+- [x] Footer from Figma (`2125-3604`)
+- [x] Astro i18n routing: EN default at `/`, IT at `/it/`
+- [x] UI string dictionaries (`en`, `it`) + helper
+- [x] Placeholder pages for all four sections in both languages
+- [x] 404 page
 
 **Prompt:**
 ```

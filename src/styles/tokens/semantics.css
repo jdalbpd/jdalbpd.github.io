@@ -18,6 +18,9 @@
   --secondary-foreground: var(--onyx-100);
   --muted: var(--onyx-800);
   --muted-foreground: var(--onyx-400);
+  /* Two dimmer greys from the design: header links, then footer small print */
+  --subtle-foreground: var(--onyx-500);
+  --faint-foreground: var(--onyx-600);
   /* shadcn's "accent" is the hover surface, not the brand accent (that is --primary) */
   --accent: var(--onyx-800);
   --accent-foreground: var(--onyx-100);

@@ -18,6 +18,21 @@
   --secondary-foreground: var(--onyx-100);
   --muted: var(--onyx-800);
   --muted-foreground: var(--onyx-400);
+  /* Two dimmer greys from the design: header links, then footer small print */
+  --subtle-foreground: var(--onyx-500);
+  --faint-foreground: var(--onyx-600);
+  /* Light grey: card titles and body text on cards */
+  --soft-foreground: var(--onyx-200);
+
+  /* Quieter versions of the brand accent: tags, outlines, tinted fills */
+  --primary-dim: var(--ether-700);
+  --primary-border: var(--ether-800);
+  --primary-tint: var(--ether-500-a3);
+
+  /* Translucent surfaces and the stronger card outline */
+  --surface: var(--onyx-800-a8);
+  --panel: var(--onyx-900-a5);
+  --border-strong: var(--onyx-700);
   /* shadcn's "accent" is the hover surface, not the brand accent (that is --primary) */
   --accent: var(--onyx-800);
   --accent-foreground: var(--onyx-100);

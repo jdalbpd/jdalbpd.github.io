@@ -1,0 +1,75 @@
+---
+import logo from '@/assets/figma/logo.svg';
+import send from '@/assets/figma/send.svg';
+import menu from '@/assets/figma/menu.svg';
+import { buttonVariants } from '@/components/ui/button';
+import MobileNav from '@/components/MobileNav';
+import LanguageSwitch from '@/components/LanguageSwitch.astro';
+import {
+  getLanguageLinks,
+  getNavLinks,
+  localizedUrl,
+  useTranslations,
+  type Locale,
+} from '@/i18n/utils';
+import { site } from '@/lib/site';
+import { cn } from '@/lib/utils';
+
+interface Props {
+  locale: Locale;
+  /** Current page, used to mark the active link */
+  route: string;
+  /** Page the language switch points to */
+  switchRoute: string;
+}
+
+const { locale, route, switchRoute } = Astro.props;
+const { nav } = useTranslations(locale);
+const links = getNavLinks(locale, route);
+---
+
+<header class="border-b bg-background">
+  <div class="flex h-21 items-center justify-between px-6 md:h-22 md:px-12">
+    <a
+      href={localizedUrl(locale)}
+      class="-mx-1.5 flex size-11 items-center justify-center rounded-xs md:mx-0"
+      aria-label={`${site.name}, ${nav.home}`}
+    >
+      <img src={logo.src} alt="" width="40" height="40" class="size-8 md:size-10" />
+    </a>
+
+    <div class="hidden items-center gap-3.5 md:flex">
+      <nav aria-label={nav.main}>
+        <ul class="flex items-center gap-3.5">
+          {links.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                aria-current={link.current ? 'page' : undefined}
+                class="flex min-h-11 items-center rounded-xs px-3 text-base text-subtle-foreground transition-colors hover:text-foreground aria-[current=page]:text-foreground"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <LanguageSwitch locale={locale} route={switchRoute} />
+      <span class="h-4 w-px bg-border" aria-hidden="true"></span>
+      <a href={`mailto:${site.email}`} class={cn(buttonVariants({ size: 'lg' }))}>
+        <img src={send.src} alt="" width="24" height="24" />
+        {nav.contact}
+      </a>
+    </div>
+
+    <MobileNav
+      client:visible
+      links={links}
+      languages={getLanguageLinks(locale, switchRoute)}
+      contactHref={`mailto:${site.email}`}
+      menuIcon={menu.src}
+      sendIcon={send.src}
+      labels={nav}
+    />
+  </div>
+</header>

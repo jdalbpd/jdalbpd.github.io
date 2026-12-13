@@ -1,0 +1,21 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import CaseStudies from '@/components/home/CaseStudies.astro';
+import ExpertiseGrid from '@/components/home/ExpertiseGrid.astro';
+import Hero from '@/components/home/Hero.astro';
+import HowIWork from '@/components/home/HowIWork.astro';
+import TokenShowcase from '@/components/home/TokenShowcase.astro';
+import { getLocale, useTranslations } from '@/i18n/utils';
+
+const locale = getLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+---
+
+{/* noindex until launch (Phase 5) */}
+<BaseLayout title={t.pages.home} description={t.home.description} noindex={true}>
+  <Hero locale={locale} />
+  <ExpertiseGrid locale={locale} />
+  <CaseStudies locale={locale} />
+  <HowIWork locale={locale} />
+  <TokenShowcase locale={locale} />
+</BaseLayout>

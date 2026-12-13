@@ -1,0 +1,38 @@
+---
+import research from '@/assets/figma/step-research.svg';
+import system from '@/assets/figma/step-system.svg';
+import component from '@/assets/figma/step-component.svg';
+import ship from '@/assets/figma/step-ship.svg';
+import SectionHeader from '@/components/SectionHeader.astro';
+import { useTranslations, type Locale } from '@/i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+
+const { process } = useTranslations(Astro.props.locale).home;
+const icons = [research, system, component, ship];
+---
+
+<section class="bg-section-alt px-6 py-14 md:px-12 lg:py-28" aria-labelledby="process-title">
+  <div class="mx-auto flex max-w-339 flex-col gap-10">
+    <SectionHeader id="process-title" eyebrow={process.eyebrow} title={process.title} text={process.text} />
+
+    <ol class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+      {process.steps.map((step, index) => (
+        <li class="flex flex-col gap-6 rounded-3xl border bg-surface p-6">
+          <img src={icons[index].src} alt="" width="32" height="32" />
+          <div class="flex flex-col gap-4">
+            <h3 class="flex items-center gap-2 font-display text-lg font-bold text-soft-foreground">
+              <span aria-hidden="true" class="rounded-xs border border-primary-border bg-primary-tint px-1.5 py-0.5 text-2xs text-primary">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              {step.title}
+            </h3>
+            <p class="text-sm text-subtle-foreground">{step.text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

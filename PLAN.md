@@ -15,21 +15,21 @@ Tick a box only after JD confirms it works.
 
 Goal: a "hello world" live at jdalbpd.me, already using the real tokens and fonts.
 
-- [ ] Audit the existing repo (what's there, versions, anything to clean up)
-- [ ] Astro + Tailwind installed and building
-- [ ] Astro React integration + shadcn/ui initialized (following shadcn's Astro guide)
-- [ ] Figma MCP connected and tested (agent reads the color primitives frame `2125-1815`)
-- [ ] **Primitive color tokens** extracted from Figma into one CSS file (`--onyx-*`, `--ether-*`, `--core-*`, etc.)
-- [ ] **Semantic tokens**: shadcn theme variables mapped to primitives (dark only)
-- [ ] Contrast report of text tokens (list only — no value changes)
-- [ ] Agent proposes a free-for-web replacement for Roobert TRIAL
-- [ ] Fonts loaded: Bricolage Grotesque, the Roobert replacement, JetBrains Mono
-- [ ] `case-studies` repo added as a git submodule at `content/case-studies/`
-- [ ] GitHub Actions workflow deploys to GitHub Pages (with submodules checked out)
-- [ ] `CNAME` file in `public/` with `jdalbpd.me`
-- [ ] **(JD)** DNS records at the registrar (the agent tells JD which ones)
-- [ ] **(JD)** Enable GitHub Pages + custom domain + HTTPS in the repo settings
-- [ ] Live page at https://jdalbpd.me
+- [x] Audit the existing repo (what's there, versions, anything to clean up)
+- [x] Astro + Tailwind installed and building
+- [x] Astro React integration + shadcn/ui initialized (following shadcn's Astro guide)
+- [x] Figma MCP connected and tested (agent reads the color primitives frame `2125-1815`)
+- [x] **Primitive color tokens** extracted from Figma into one CSS file (`--onyx-*`, `--ether-*`, `--core-*`, etc.)
+- [x] **Semantic tokens**: shadcn theme variables mapped to primitives (dark only)
+- [x] Contrast report of text tokens (list only — no value changes)
+- [x] Agent proposes a free-for-web replacement for Roobert TRIAL
+- [x] Fonts loaded: Bricolage Grotesque, the Roobert replacement, JetBrains Mono
+- [x] `case-studies` repo added as a git submodule at `content/case-studies/`
+- [x] GitHub Actions workflow deploys to GitHub Pages (with submodules checked out)
+- [x] `CNAME` file in `public/` with `jdalbpd.me`
+- [x] **(JD)** DNS records at the registrar (the agent tells JD which ones)
+- [x] **(JD)** Enable GitHub Pages + custom domain + HTTPS in the repo settings
+- [x] Live page at https://jdalbpd.me
 
 **Prompt:**
 ```
@@ -42,15 +42,15 @@ Wait for my approval, then build it.
 
 Goal: the skeleton of the whole site, navigable in EN and IT, with the real header and footer.
 
-- [ ] Base layout (head, header, main, footer) with the hero background gradient from the design
-- [ ] Header from Figma (`2125-3479`, top bar): logo, My work, Ideas, About, EN/IT switch, "Get in touch" button
-- [ ] Button component (shadcn Button restyled: primary filled, secondary outlined — as in the design)
-- [ ] Mobile header + nav with shadcn `Sheet` (`2125-3841`)
-- [ ] Footer from Figma (`2125-3604`)
-- [ ] Astro i18n routing: EN default at `/`, IT at `/it/`
-- [ ] UI string dictionaries (`en`, `it`) + helper
-- [ ] Placeholder pages for all four sections in both languages
-- [ ] 404 page
+- [x] Base layout (head, header, main, footer) with the hero background gradient from the design
+- [x] Header from Figma (`2125-3479`, top bar): logo, My work, Ideas, About, EN/IT switch, "Get in touch" button
+- [x] Button component (shadcn Button restyled: primary filled, secondary outlined — as in the design)
+- [x] Mobile header + nav with shadcn `Sheet` (`2125-3841`)
+- [x] Footer from Figma (`2125-3604`)
+- [x] Astro i18n routing: EN default at `/`, IT at `/it/`
+- [x] UI string dictionaries (`en`, `it`) + helper
+- [x] Placeholder pages for all four sections in both languages
+- [x] 404 page
 
 **Prompt:**
 ```
@@ -63,12 +63,12 @@ Propose the plan, wait for my approval, then build it.
 
 Goal: the Home page matching JD's Figma design on desktop and mobile.
 
-- [ ] Hero (`2125-3479` / `2125-3841`): availability line, title, name, "Systems before screens" tagline, skill chips, two CTAs, large outlined logo
-- [ ] Expertise grid — 5 cards (`2125-3804` / `2125-4099`)
-- [ ] Case studies section (`2125-3513` / `2125-3869`) — placeholder cards for now (real data in Phase 3)
-- [ ] How I work — 4 steps (`2125-3663` / `2125-3959`)
-- [ ] Token showcase with ambient glow (`2125-3725` / `2125-4021`) — the panel shows the **real** site tokens
-- [ ] Visual check against the Figma frames (desktop + mobile); list the differences
+- [x] Hero (`2125-3479` / `2125-3841`): availability line, title, name, "Systems before screens" tagline, skill chips, two CTAs, large outlined logo
+- [x] Expertise grid — 5 cards (`2125-3804` / `2125-4099`)
+- [x] Case studies section (`2125-3513` / `2125-3869`) — placeholder cards for now (real data in Phase 3)
+- [x] How I work — 4 steps (`2125-3663` / `2125-3959`)
+- [x] Token showcase with ambient glow (`2125-3725` / `2125-4021`) — the panel shows the **real** site tokens
+- [x] Visual check against the Figma frames (desktop + mobile); list the differences
 
 **Prompt:**
 ```

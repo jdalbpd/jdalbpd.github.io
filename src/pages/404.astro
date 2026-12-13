@@ -1,0 +1,26 @@
+---
+// GitHub Pages serves this one file for every unknown URL, so it shows both languages.
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { buttonVariants } from '@/components/ui/button';
+import { locales, localizedUrl, useTranslations } from '@/i18n/utils';
+import { cn } from '@/lib/utils';
+---
+
+<BaseLayout title="404" noindex={true} switchRoute="">
+  <div class="mx-auto flex w-full max-w-339 flex-1 flex-col items-start gap-12 bg-page px-6 py-24 md:px-12">
+    <p class="font-mono text-sm text-primary">404</p>
+    {locales.map((locale, index) => {
+      const { notFound } = useTranslations(locale);
+      const Heading = index === 0 ? 'h1' : 'h2';
+      return (
+        <section lang={locale} class="flex flex-col items-start gap-4">
+          <Heading class="font-display text-4xl font-semibold">{notFound.title}</Heading>
+          <p class="text-muted-foreground">{notFound.text}</p>
+          <a href={localizedUrl(locale)} class={cn(buttonVariants({ variant: index === 0 ? 'default' : 'outline', size: 'lg' }))}>
+            {notFound.back}
+          </a>
+        </section>
+      );
+    })}
+  </div>
+</BaseLayout>

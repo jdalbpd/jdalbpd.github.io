@@ -1,0 +1,35 @@
+---
+import CaseStudyCard from '@/components/CaseStudyCard.astro';
+import SectionHeader from '@/components/SectionHeader.astro';
+import { localizedUrl, useTranslations, type Locale } from '@/i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { work } = useTranslations(locale).home;
+const href = localizedUrl(locale, 'case-studies');
+// Placeholders until Phase 3 reads the real case studies
+const cards = [true, false, false].map((featured) => ({ ...work.placeholder, featured }));
+const link =
+  'flex min-h-11 items-center justify-center rounded-xs px-2 font-medium tracking-label text-subtle-foreground transition-colors hover:text-foreground';
+---
+
+<section class="bg-page px-6 py-14 md:px-12 lg:py-36" aria-labelledby="work-title">
+  <div class="mx-auto flex max-w-339 flex-col gap-10 lg:gap-24">
+    <SectionHeader id="work-title" eyebrow={work.eyebrow} title={work.title} text={work.text} />
+
+    <div class="flex flex-col gap-6 md:gap-8">
+      <a href={href} class:list={[link, 'hidden self-end text-sm md:flex']}>{work.viewAll}</a>
+      <ul class="grid gap-6 lg:grid-cols-3">
+        {cards.map((card) => (
+          <li>
+            <CaseStudyCard {...card} href={href} linkLabel={work.read} />
+          </li>
+        ))}
+      </ul>
+      <a href={href} class:list={[link, 'self-center text-base md:hidden']}>{work.readAll}</a>
+    </div>
+  </div>
+</section>

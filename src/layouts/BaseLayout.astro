@@ -55,7 +55,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
       {t.nav.skip}
     </a>
     <Header locale={locale} route={route} switchRoute={switchRoute} />
-    <main id="content" class="flex flex-1 flex-col bg-page">
+    <main id="content" class="flex flex-1 flex-col">
       <slot />
     </main>
     <Footer locale={locale} route={route} />

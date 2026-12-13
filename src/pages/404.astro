@@ -7,7 +7,7 @@ import { cn } from '@/lib/utils';
 ---
 
 <BaseLayout title="404" noindex={true} switchRoute="">
-  <div class="mx-auto flex w-full max-w-339 flex-col items-start gap-12 px-6 py-24 md:px-12">
+  <div class="mx-auto flex w-full max-w-339 flex-1 flex-col items-start gap-12 bg-page px-6 py-24 md:px-12">
     <p class="font-mono text-sm text-primary">404</p>
     {locales.map((locale, index) => {
       const { notFound } = useTranslations(locale);
